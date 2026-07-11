@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    # The Postgres service below is scaffolded ahead of M2 (Prisma) so the
+    # CI config doesn't need to change again when that milestone lands.
+    # It is NOT required by the M1 test suite: M1's tests import the
+    # Express app directly (src/app.ts) and never load DATABASE_URL or
+    # open a database connection. Keeping the service running here now is
+    # free and saves a rework later.
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: studypact
+          POSTGRES_PASSWORD: studypact_dev
+          POSTGRES_DB: studypact
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U studypact"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      NODE_ENV: test
+      PORT: 4000
+      DATABASE_URL: postgresql://studypact:studypact_dev@localhost:5432/studypact
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run test
