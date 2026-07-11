@@ -27,22 +27,31 @@ npm run dev:api
 API will serve `GET /health/live` and `GET /health/ready` on the port set
 in `apps/api/.env` (copy from `apps/api/.env.example`).
 
-`docker compose up -d postgres` is scaffolded now so it's in place for M2
-(Prisma), not because M1 needs it. Nothing in the API queries Postgres
-yet: `/health/ready` currently just confirms the app finished
-constructing, and the M1 test suite (`npm test`) has zero dependency on
-the database -- it never boots a real server or loads `DATABASE_URL`, it
-only imports the Express app object directly (see
-`apps/api/src/app.ts` vs `apps/api/src/server.ts`).
+`/health/ready` checks real PostgreSQL connectivity through Prisma, added in
+M2. PostgreSQL must be running before starting the API or running the test
+suite:
 
-`DATABASE_URL` is still required by `apps/api/src/config/env.ts` when the
-server actually starts (`npm run dev:api` / production), since that's
-real boot-time validation for a variable M2 will need imminently -- it's
-just not read by anything in the request path yet.
+```bash
+docker compose up -d postgres
 
 ## Status
 
-M1 in progress -- repo setup, Docker Compose, CI, health checks.
-`/health/ready` does not check Postgres connectivity yet; that's added in
-M2 once Prisma is introduced. See `docs/roadmap.md` for the full
-milestone list.
+M2 complete.
+
+Completed work includes:
+
+- npm-workspaces monorepo
+- Express 5 and TypeScript API scaffold
+- Docker Compose PostgreSQL environment
+- GitHub Actions CI
+- `/health/live` liveness endpoint
+- Prisma-backed `/health/ready` endpoint
+- Prisma ORM configuration
+- Better Auth database models for users, sessions, accounts, and verification
+- Baseline Prisma migration
+- PostgreSQL integration tests
+
+The React frontend remains a placeholder, and application features have not
+yet been implemented.
+
+See `docs/roadmap.md` for the full milestone list.
