@@ -1,0 +1,11 @@
+ apps/api/package.json                              |   1 [32m+[m
+ .../20260711114733_init_better_auth/migration.sql  |  78 [32m+++++++++[m
+ apps/api/prisma/migrations/migration_lock.toml     |   3 [32m+[m
+ apps/api/prisma/schema.prisma                      |  65 [32m++++++[m[31m-[m
+ apps/api/src/infrastructure/prisma.ts              |  16 [32m++[m
+ apps/api/src/modules/auth/auth.ts                  |  17 [32m++[m
+ apps/api/src/routes/health.ts                      |  25 [32m+[m[31m--[m
+ apps/api/tests/health.test.ts                      |   2 [32m+[m[31m-[m
+ apps/api/vitest.config.ts                          |  11 [32m+[m[31m-[m
+ package-lock.json                                  | 192 [32m++++++++++++++++++++[m[31m-[m
+ 10 files changed, 388 insertions(+), 22 deletions(-)

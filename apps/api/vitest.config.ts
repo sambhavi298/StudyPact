@@ -1,10 +1,9 @@
 import { defineConfig } from 'vitest/config';
 
-// No setupFiles here on purpose: the test suite imports src/app.ts only,
-// which has zero dependency on environment variables or the database (see
-// src/server.ts for where those are actually required). Tests should stay
-// that way -- if a future test needs env vars, that's a signal the app/
-// server split has been violated somewhere.
+// From M2 onward, src/app.ts pulls in the Prisma-backed readiness check,
+// so tests do need DATABASE_URL and a running Postgres (see
+// infrastructure/prisma.ts). config/env.ts loads it via dotenv/config,
+// picking up apps/api/.env automatically when tests run from apps/api.
 export default defineConfig({
   test: {
     environment: 'node',

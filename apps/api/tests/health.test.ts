@@ -18,7 +18,7 @@ describe('GET /health/ready', () => {
     const res = await request(app).get('/health/ready');
 
     expect(res.status).toBe(200);
-    expect(res.body).toEqual({ status: 'ok', checks: {} });
+    expect(res.body).toEqual({ status: 'ok', checks: { database: 'up' } });
   });
 });
 
